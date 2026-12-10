@@ -36,7 +36,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Keep transaction types the client does not know in the `confirmations_pay_server.enabledTransactionTypes` allowlist, instead of discarding them ([#11889](https://github.com/MetaMask/core/pull/11889))
 - Add `@metamask/perps-controller` as a dependency ([#11730](https://github.com/MetaMask/core/pull/11730))
 - Send the Lighter transfer for the account that owns the Lighter balance, which is the payer of the quote, instead of the sender of the transaction ([#11779](https://github.com/MetaMask/core/pull/11779))
   - They are the same account for a withdrawal.
