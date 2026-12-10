@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Add the `scopeToChangedQuote` option to `processBboData` and `processL2BookData`: publish only a quote that differs from the one in the price cache, and notify only that symbol's subscribers. Without it, every frame publishes and notifies all subscribers as before. ([#12061](https://github.com/MetaMask/core/pull/12061))
 - Add optional `providerId` attribution to aggregated funding and ledger updates, and expose the attribution on `UserHistoryItem`. ([#11986](https://github.com/MetaMask/core/pull/11986))
 - Add `throwOnUnavailable` to fills, cached fills, funding, user history, and non-funding ledger reads. Aggregated strict reads throw the exported `HistoryDiscoveryError` with successful rows and per-venue error codes. Narrow `error.partial.method` for typed healthy rows; a shared venue failure code is also the top-level code. Lighter rejects invalid history scope or range with `HISTORY_INVALID_REQUEST`. Direct strict venue failures retain the original cause. `HISTORY_FAILED` is the fallback; Lighter uses `HISTORY_UNSUPPORTED` for account capability gates and `PROVIDER_LIFECYCLE_STALE` for session cancellation. Best-effort reads remain the default. ([#11986](https://github.com/MetaMask/core/pull/11986))
 - Accept `{ address, providerId }` in `getBlockExplorerUrl` to select the venue that owns the activity. Address-only calls still work. If the named venue is unregistered, omit the link on `PROVIDER_NOT_FOUND`. ([#11986](https://github.com/MetaMask/core/pull/11986))
@@ -35,7 +36,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- Notify only the ticking symbol's price subscribers on a Hyperliquid best bid and offer tick, and only when its best bid, best ask or spread changed. Each tick used to redeliver every subscribed price. ([#12061](https://github.com/MetaMask/core/pull/12061))
+- Notify only the ticking symbol's price subscribers on a Hyperliquid best bid and offer tick, and only when it changes the published quote. Each tick used to redeliver every subscribed price. ([#12061](https://github.com/MetaMask/core/pull/12061))
 - Apply Lighter order book deltas in place and select the best levels without sorting the whole book, building one book per requested depth. Busy Lighter markets no longer saturate the JS thread. ([#12061](https://github.com/MetaMask/core/pull/12061))
 - Route `fetchHistoricalCandles` by `providerId` and support it in `AggregatedPerpsProvider`, so historical candles load in multi-provider mode. ([#12032](https://github.com/MetaMask/core/pull/12032))
 - Use the live Lighter mainnet and testnet explorers for account links. ([#11986](https://github.com/MetaMask/core/pull/11986))
