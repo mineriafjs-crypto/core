@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - The transaction calls are not embedded in the quote or run as a second leg, as they cannot run on a non-EVM chain.
   - The required token takes its decimals, symbol and fiat rates from the `assetId`, with no balance.
   - The stand-in is never treated as the payment token, so a quote is always requested.
+  - The server strategy is always used for such transactions, without the `confirmations_pay_server.enabledTransactionTypes` allowlist, as no other strategy can quote a non-EVM target.
 - Withdraw from Lighter through `ServerStrategy` when a required asset of the transaction has a Lighter `assetId` ([#11730](https://github.com/MetaMask/core/pull/11730))
   - The client declares the source with the new optional `assetId` on the transaction's `requiredAssets`, such as `lighter:mainnet/perps:usdc`. It is exposed as `TransactionPayRequiredToken.assetId` and becomes the `sourceAssetId` of the post-quote `QuoteRequest`, so no transaction config is needed.
   - The server quote uses that asset as the source asset and the Lighter account index as the sender.
@@ -35,6 +36,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Keep transaction types the client does not know in the `confirmations_pay_server.enabledTransactionTypes` allowlist, instead of discarding them ([#11889](https://github.com/MetaMask/core/pull/11889))
 - Add `@metamask/perps-controller` as a dependency ([#11730](https://github.com/MetaMask/core/pull/11730))
 - Send the Lighter transfer for the account that owns the Lighter balance, which is the payer of the quote, instead of the sender of the transaction ([#11779](https://github.com/MetaMask/core/pull/11779))
   - They are the same account for a withdrawal.
