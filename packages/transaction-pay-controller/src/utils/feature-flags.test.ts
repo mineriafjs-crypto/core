@@ -1289,9 +1289,9 @@ describe('Feature Flags Utils', () => {
         [TransactionType.perpsDeposit, TransactionType.perpsWithdraw],
       ],
       [
-        'the flag lists unknown types',
-        ['perpsDeposit', 'notATransactionType'],
-        [TransactionType.perpsDeposit],
+        'the flag lists types the client does not know',
+        ['perpsDeposit', 'solanaTest'],
+        [TransactionType.perpsDeposit, 'solanaTest'],
       ],
       [
         'the flag lists duplicates',

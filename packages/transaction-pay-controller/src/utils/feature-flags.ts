@@ -1,8 +1,8 @@
-import {
-  hasTransactionType,
+import { hasTransactionType } from '@metamask/transaction-controller';
+import type {
+  TransactionMeta,
   TransactionType,
 } from '@metamask/transaction-controller';
-import type { TransactionMeta } from '@metamask/transaction-controller';
 import type { Hex } from '@metamask/utils';
 import { createModuleLogger } from '@metamask/utils';
 import { BigNumber } from 'bignumber.js';
@@ -262,12 +262,13 @@ function normalizeHex(value: string | undefined): Hex | undefined {
 }
 
 /**
- * Convert raw remote-flag transaction type strings into known transaction
- * types, discarding any value the client does not recognise.
+ * Convert raw remote-flag transaction type strings into transaction types,
+ * discarding any value that is not a string. Types the client does not know
+ * are kept, as they only ever match transactions of that type.
  *
  * @param values - Raw transaction type strings from the remote feature flag.
- * @returns Recognised transaction types, or the default allowlist when the
- * flag is absent.
+ * @returns Transaction types, or the default allowlist when the flag is
+ * absent.
  */
 function normalizeTransactionTypes(
   values: string[] | undefined,
@@ -276,13 +277,8 @@ function normalizeTransactionTypes(
     return DEFAULT_SERVER_ENABLED_TRANSACTION_TYPES;
   }
 
-  const knownTypes = Object.values(TransactionType) as string[];
-
   return uniq(
-    values.filter(
-      (value): value is string =>
-        typeof value === 'string' && knownTypes.includes(value),
-    ),
+    values.filter((value): value is string => typeof value === 'string'),
   ).map((value) => value as TransactionType);
 }
 
@@ -707,7 +703,7 @@ export function isServerEnabled(
  * Get the transaction types the server strategy is enabled for.
  *
  * Configured via the `confirmations_pay_server.enabledTransactionTypes` flag.
- * Unrecognised types are discarded.
+ * Types the client does not know are kept.
  *
  * @param messenger - Controller messenger.
  * @returns Enabled transaction types.
